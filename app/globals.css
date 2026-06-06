@@ -3,25 +3,38 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #fdfbf7;
+  --foreground: #333333;
+  --primary: #f4e1e1;
+  --primary-dark: #e8c4c4;
+  --accent: #c9a87c;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-[#333333] px-8 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-[#555555] hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border-2 border-[#333333] bg-transparent px-8 py-3 text-sm font-medium text-[#333333] transition-all duration-300 hover:bg-[#333333] hover:text-white;
+  }
+
+  .card {
+    @apply rounded-2xl bg-white p-6 shadow-md transition-shadow duration-300 hover:shadow-lg;
   }
 }
